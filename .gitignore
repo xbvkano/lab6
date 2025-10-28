@@ -1,0 +1,20 @@
+@'
+# ROS2/colcon
+build/
+install/
+log/
+
+# CMake
+**/CMakeFiles/
+**/CMakeCache.txt
+**/cmake_install.cmake
+**/Makefile
+**/*.vcxproj*
+**/.cmake/
+**/_deps/
+
+# Misc
+*.pyc
+*.pyo
+*.DS_Store
+'@ | Out-File -Encoding ASCII .gitignore
