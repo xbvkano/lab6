@@ -28,10 +28,10 @@ public:
   RacelineMarkersNode()
   : Node("raceline_markers_node")
   {
-    csv_path_ = declare_parameter<std::string>("csv_path", "Dataset/levine_blocked.csv");
+    csv_path_ = declare_parameter<std::string>("csv_path", "/sim_ws/src/Dataset/levine_blocked.csv");
     frame_id_ = declare_parameter<std::string>("frame_id", "map");
     marker_scale_ = declare_parameter<double>("marker_scale", 0.25);  // cube size & gizmo scale
-    save_path_ = declare_parameter<std::string>("save_path", "edited_raceline.csv");
+    save_path_ = declare_parameter<std::string>("save_path", "/sim_ws/src/Dataset/edited.csv");
 
     RCLCPP_INFO(get_logger(), "Loading CSV: %s", csv_path_.c_str());
     if (!load_csv(csv_path_)) {
@@ -165,16 +165,21 @@ private:
     InteractiveMarkerControl move;
     move.interaction_mode = InteractiveMarkerControl::MOVE_PLANE;
     move.orientation_mode = InteractiveMarkerControl::INHERIT;
+    move.orientation.x = 1;
+    move.orientation.y = 0;
+    move.orientation.z = 1;
+    move.orientation.w = 0;
+
     move.name = "move_xy";
     int_marker.controls.push_back(move);
 
     // Yaw rotate (around z)
-    InteractiveMarkerControl rot;
-    rot.interaction_mode = InteractiveMarkerControl::ROTATE_AXIS;
-    rot.orientation.w = 1;
-    rot.orientation.x = 0; rot.orientation.y = 1; rot.orientation.z = 0; // axis = Z
-    rot.name = "rotate_yaw";
-    int_marker.controls.push_back(rot);
+    // InteractiveMarkerControl rot;
+    // rot.interaction_mode = InteractiveMarkerControl::ROTATE_AXIS;
+    // rot.orientation.w = 1;
+    // rot.orientation.x = 0; rot.orientation.y = 1; rot.orientation.z = 0; // axis = Z
+    // rot.name = "rotate_yaw";
+    // int_marker.controls.push_back(rot);
 
     auto cb = [this, idx](const visualization_msgs::msg::InteractiveMarkerFeedback::ConstSharedPtr &fb) {
       if (fb->event_type == visualization_msgs::msg::InteractiveMarkerFeedback::POSE_UPDATE ||
